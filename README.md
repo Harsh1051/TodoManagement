@@ -184,7 +184,7 @@ npm run build
 1. **Database (Aiven MySQL):** Copy the **Service URI** (`mysql://...?ssl-mode=REQUIRED`).
 2. **Backend (Render Web Service):**
    - Root Directory: `backend`
-   - Build Command: `npm install && npm run build`
+   - Build Command: `npm install --include=dev && npm run build`
    - Start Command: `npm start`
    - Health Check Path: `/health`
    - Env Vars: `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production` (plus optional `EMAIL_USER`, `EMAIL_PASS`)
