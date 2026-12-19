@@ -153,27 +153,27 @@ export default function Dashboard(): React.JSX.Element {
   return (
     <div className="w-full">
       {/* Personalized Header Hero */}
-      <div className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white shadow-xl shadow-indigo-500/10 mb-8 overflow-hidden">
+      <div className="relative rounded-3xl p-5 sm:p-8 bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white shadow-xl shadow-indigo-500/10 mb-6 sm:mb-8 overflow-hidden">
         {/* Background decorative circles */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-56 sm:w-80 h-56 sm:h-80 bg-white/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <div className="inline-flex items-center space-x-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold">
                 <span>{user.role === "admin" ? "👑 Admin Workspace" : "👤 Employee Workspace"}</span>
               </div>
               {user.companyName && (
-                <div className="inline-flex items-center space-x-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-amber-200">
-                  <FaBuilding size={11} />
-                  <span>{user.companyName}</span>
+                <div className="inline-flex items-center space-x-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-amber-200 max-w-full">
+                  <FaBuilding size={11} className="shrink-0" />
+                  <span className="truncate">{user.companyName}</span>
                 </div>
               )}
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight break-words">
               Welcome back, {user.name}!
             </h1>
-            <p className="text-white/80 text-sm mt-1 max-w-md">
+            <p className="text-white/80 text-xs sm:text-sm mt-1 max-w-md">
               You have completed {completedCount} of {todos.length} total tasks ({completionPercentage}% done).
             </p>
 
@@ -187,17 +187,17 @@ export default function Dashboard(): React.JSX.Element {
           </div>
 
           {/* Quick Metrics */}
-          <div className="flex items-center gap-3">
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl text-center min-w-[70px]">
-              <span className="text-2xl font-black block">{todos.length}</span>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full md:w-auto">
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-2.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl text-center min-w-0 sm:min-w-[76px]">
+              <span className="text-xl sm:text-2xl font-black block">{todos.length}</span>
               <span className="text-[10px] text-white/80 uppercase font-bold tracking-wider">Total</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl text-center min-w-[70px]">
-              <span className="text-2xl font-black block text-amber-300">{inProgressCount}</span>
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-2.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl text-center min-w-0 sm:min-w-[76px]">
+              <span className="text-xl sm:text-2xl font-black block text-amber-300">{inProgressCount}</span>
               <span className="text-[10px] text-white/80 uppercase font-bold tracking-wider">Active</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl text-center min-w-[70px]">
-              <span className="text-2xl font-black block text-emerald-300">{completedCount}</span>
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-2.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl text-center min-w-0 sm:min-w-[76px]">
+              <span className="text-xl sm:text-2xl font-black block text-emerald-300">{completedCount}</span>
               <span className="text-[10px] text-white/80 uppercase font-bold tracking-wider">Done</span>
             </div>
           </div>
@@ -205,9 +205,9 @@ export default function Dashboard(): React.JSX.Element {
       </div>
 
       {/* Toolbar: Search, Filters, and Add Button */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
         {/* Search Input */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative w-full sm:flex-1 sm:max-w-md">
           <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none" />
           <input
             type="text"
@@ -230,7 +230,7 @@ export default function Dashboard(): React.JSX.Element {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center space-x-2 overflow-x-auto pb-2 mb-6">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
         {[
           { label: "All Tasks", value: "All", count: todos.length },
           { label: "Pending", value: "Pending", count: pendingCount },
@@ -243,7 +243,7 @@ export default function Dashboard(): React.JSX.Element {
               key={tab.value}
               type="button"
               onClick={() => setStatusFilter(tab.value)}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+              className={`shrink-0 flex items-center space-x-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                 isActive
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60"

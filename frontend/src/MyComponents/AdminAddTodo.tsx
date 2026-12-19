@@ -78,7 +78,7 @@ export default function AdminAddTodo({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl text-slate-800 dark:text-slate-100">
+    <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl text-slate-800 dark:text-slate-100">
       <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-6 text-center">
         Create Broadcast Task
       </h2>

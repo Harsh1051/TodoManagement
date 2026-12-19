@@ -28,8 +28,8 @@ export default function About(): React.JSX.Element {
       </div>
 
       {/* 3 Pillar Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-        <div className="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
           <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4 font-bold">
             <FaBolt />
           </div>
@@ -39,7 +39,7 @@ export default function About(): React.JSX.Element {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
           <div className="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4 font-bold">
             <FaUsers />
           </div>
@@ -49,7 +49,7 @@ export default function About(): React.JSX.Element {
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4 font-bold">
             <FaShieldAlt />
           </div>
@@ -61,15 +61,15 @@ export default function About(): React.JSX.Element {
       </div>
 
       {/* Technology Stack Grid */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-10 shadow-xs mb-16">
-        <div className="text-center max-w-xl mx-auto mb-8">
-          <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">Technology Stack</h3>
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-10 shadow-xs mb-12 sm:mb-16">
+        <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Technology Stack</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Modern, maintainable, and standards-compliant engineering
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {stack.map((item, idx) => (
             <div
               key={idx}

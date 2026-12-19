@@ -41,8 +41,8 @@ export default function LoginPage(): React.JSX.Element {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center my-auto py-4">
-      <div className="w-full max-w-md p-7 sm:p-9 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 animate-fade-in relative overflow-hidden text-slate-800 dark:text-slate-100">
+    <div className="w-full flex-1 flex items-center justify-center my-auto py-4">
+      <div className="w-full max-w-md p-5 sm:p-9 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 animate-fade-in relative overflow-hidden text-slate-800 dark:text-slate-100">
         {/* Decorative Top Accent */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600" />
 

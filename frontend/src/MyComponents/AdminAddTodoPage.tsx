@@ -41,7 +41,7 @@ export default function AdminAddTodoPage(): React.JSX.Element {
   };
 
   return (
-    <div className="max-w-3xl mx-auto py-6">
+    <div className="w-full max-w-3xl mx-auto py-4 sm:py-6">
       <Link
         to="/admin"
         className="inline-flex items-center space-x-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 mb-6 transition"
@@ -50,11 +50,11 @@ export default function AdminAddTodoPage(): React.JSX.Element {
         <span>Back to Admin Console</span>
       </Link>
 
-      <div className="text-center mb-8">
+      <div className="text-center mb-6 sm:mb-8">
         <span className="text-[11px] font-bold uppercase tracking-wider bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3 py-1 rounded-full">
           📢 Task Broadcast & Assignment
         </span>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-3">
           Broadcast Task Alert
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">

@@ -70,101 +70,104 @@ export const TodoItem: React.FC<TodoItemProps> = ({
   return (
     <>
       <div
-        className={`w-full bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 mb-4 border border-slate-200/80 dark:border-slate-800 ${styles.borderAccent} shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200`}
+        className={`w-full bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 mb-3 sm:mb-4 border border-slate-200/80 dark:border-slate-800 ${styles.borderAccent} shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200`}
       >
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
-          <div className="flex-1 min-w-0">
-            {/* Title & Badges */}
-            <div className="flex items-center gap-2.5 mb-2 flex-wrap">
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">
-                {todo.title}
-              </h3>
-              {todo.user?.role === "admin" && (
-                <span className="text-[10px] font-bold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-2 py-0.5 rounded-full">
-                  👑 Admin Broadcast
-                </span>
-              )}
-            </div>
-
-            {/* Description */}
-            <p
-              className={`text-slate-600 dark:text-slate-300 text-sm leading-relaxed ${
-                showFull ? "" : "line-clamp-2"
-              }`}
-            >
-              {todo.description}
-            </p>
-
-            {todo.description && todo.description.length > 90 && (
-              <button
-                type="button"
-                onClick={() => setShowFull(!showFull)}
-                className="text-indigo-600 dark:text-indigo-400 font-bold text-xs mt-1 hover:underline cursor-pointer"
-              >
-                {showFull ? "Show Less" : "Read More..."}
-              </button>
-            )}
-
-            {/* Footer Metadata */}
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 sm:gap-5 text-xs text-slate-500 dark:text-slate-400">
-              {/* Status Selector Pill */}
-              <div
-                className={`inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-bold ${styles.pillBg}`}
-              >
-                {styles.icon}
-                <select
-                  value={todo.status || "Pending"}
-                  onChange={(e) => onStatusChange(todo.id, e.target.value)}
-                  className="bg-transparent dark:bg-slate-800 border-none text-xs font-bold focus:outline-none cursor-pointer pr-1 text-slate-700 dark:text-slate-200"
-                >
-                  <option value="Pending" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Pending</option>
-                  <option value="In Progress" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">In Progress</option>
-                  <option value="Completed" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Completed</option>
-                </select>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1 min-w-0">
+              {/* Title & Badges */}
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                <h3 className="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight break-words">
+                  {todo.title}
+                </h3>
+                {todo.user?.role === "admin" && (
+                  <span className="text-[10px] font-bold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-2 py-0.5 rounded-full">
+                    👑 Admin Broadcast
+                  </span>
+                )}
               </div>
 
-              {/* Creator info */}
-              {todo.user && (
-                <span className="flex items-center space-x-1 font-medium text-slate-500 dark:text-slate-400">
-                  <FaUser className="text-[10px] text-slate-400" />
-                  <span>By {todo.user.firstName}</span>
-                </span>
-              )}
+              {/* Description */}
+              <p
+                className={`text-slate-600 dark:text-slate-300 text-sm leading-relaxed break-words ${
+                  showFull ? "" : "line-clamp-2"
+                }`}
+              >
+                {todo.description}
+              </p>
 
-              {/* Created timestamp */}
-              {todo.createdAt && (
-                <span className="text-slate-400">
-                  {new Date(todo.createdAt).toLocaleDateString(undefined, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </span>
-              )}
-
-              {/* Updated by note */}
-              {todo.updatedBy && (
-                <span className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">
-                  Updated by: {todo.updatedBy.firstName}
-                </span>
+              {todo.description && todo.description.length > 90 && (
+                <button
+                  type="button"
+                  onClick={() => setShowFull(!showFull)}
+                  className="text-indigo-600 dark:text-indigo-400 font-bold text-xs mt-1 hover:underline cursor-pointer"
+                >
+                  {showFull ? "Show Less" : "Read More..."}
+                </button>
               )}
             </div>
+
+            {/* Delete Action Button */}
+            {canDelete && (
+              <div className="flex-shrink-0">
+                <button
+                  type="button"
+                  className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-xl transition duration-150 cursor-pointer"
+                  onClick={handleDelete}
+                  title="Delete task"
+                  aria-label="Delete task"
+                >
+                  <FaTrash size={14} />
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Delete Action Button */}
-          {canDelete && (
-            <div className="flex-shrink-0 self-start">
-              <button
-                type="button"
-                className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-xl transition duration-150 cursor-pointer"
-                onClick={handleDelete}
-                title="Delete task"
-                aria-label="Delete task"
+          {/* Footer Metadata */}
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2.5 sm:gap-5 text-xs text-slate-500 dark:text-slate-400">
+            {/* Status Selector Pill */}
+            <div
+              className={`inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-bold ${styles.pillBg}`}
+            >
+              {styles.icon}
+              <select
+                value={todo.status || "Pending"}
+                onChange={(e) => onStatusChange(todo.id, e.target.value)}
+                aria-label="Task status"
+                className="bg-transparent dark:bg-slate-800 border-none text-xs font-bold focus:outline-none cursor-pointer pr-1 text-slate-700 dark:text-slate-200"
               >
-                <FaTrash size={14} />
-              </button>
+                <option value="Pending" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Pending</option>
+                <option value="In Progress" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">In Progress</option>
+                <option value="Completed" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Completed</option>
+              </select>
             </div>
-          )}
+
+            {/* Creator info */}
+            {todo.user && (
+              <span className="flex items-center space-x-1 font-medium text-slate-500 dark:text-slate-400">
+                <FaUser className="text-[10px] text-slate-400" />
+                <span>By {todo.user.firstName}</span>
+              </span>
+            )}
+
+            {/* Created timestamp */}
+            {todo.createdAt && (
+              <span className="text-slate-400">
+                {new Date(todo.createdAt).toLocaleDateString(undefined, {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            )}
+
+            {/* Updated by note */}
+            {todo.updatedBy && (
+              <span className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">
+                Updated by: {todo.updatedBy.firstName}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

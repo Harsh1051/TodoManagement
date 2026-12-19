@@ -80,6 +80,9 @@ export default function Header({
     } else {
       document.body.classList.remove("overflow-hidden");
     }
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
   }, [menuOpen]);
 
   const handleLogout = () => {
@@ -121,7 +124,7 @@ export default function Header({
                 <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors leading-none">
                   {title}
                 </span>
-                <span className="text-[10px] font-bold tracking-wider text-indigo-600 dark:text-indigo-400 mt-0.5 truncate max-w-[160px]">
+                <span className="text-[10px] font-bold tracking-wider text-indigo-600 dark:text-indigo-400 mt-0.5 truncate max-w-[115px] sm:max-w-[180px]">
                   {companyName ? `🏢 ${companyName}` : "Workspace"}
                 </span>
               </div>
@@ -179,7 +182,7 @@ export default function Header({
 
                 {/* Profile Dropdown */}
                 {showDropdown && (
-                  <div className="absolute right-0 mt-2 w-64 glass-dropdown rounded-2xl p-2.5 z-50 profile-dropdown text-left animate-slide-down dark:bg-slate-900/95 dark:border-slate-800 text-slate-800 dark:text-slate-100">
+                  <div className="absolute right-0 mt-2 w-60 sm:w-64 max-w-[calc(100vw-2rem)] glass-dropdown rounded-2xl p-2.5 z-50 profile-dropdown text-left animate-slide-down dark:bg-slate-900/95 dark:border-slate-800 text-slate-800 dark:text-slate-100">
                     <div className="p-3 bg-slate-50/90 dark:bg-slate-800/80 rounded-xl mb-2 border border-slate-100 dark:border-slate-700/60">
                       <div className="flex items-center justify-between mb-0.5">
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -240,7 +243,7 @@ export default function Header({
                 )}
               </div>
             ) : (
-              <div className="flex items-center space-x-2">
+              <div className="hidden md:flex items-center space-x-2">
                 <Link
                   to="/login"
                   className="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
@@ -292,16 +295,14 @@ export default function Header({
                   </div>
                   <span>{title}</span>
                 </Link>
-                <div className="flex items-center space-x-2">
-                  <DarkModeToggle />
-                  <button
-                    type="button"
-                    onClick={() => setMenuOpen(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                  >
-                    ✕
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                  aria-label="Close navigation menu"
+                >
+                  ✕
+                </button>
               </div>
 
               {companyName && (

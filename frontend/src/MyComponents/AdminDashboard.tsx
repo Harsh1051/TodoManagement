@@ -187,51 +187,51 @@ export default function AdminDashboard(): React.JSX.Element {
 
   return (
     <div className="w-full py-2 text-slate-800 dark:text-slate-100">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <div className="flex items-center space-x-2">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 px-3 py-1 rounded-full">
               👑 Admin Console
             </span>
             {companyName && (
-              <span className="inline-flex items-center space-x-1 text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800">
-                <FaBuilding size={10} />
-                <span>{companyName}</span>
+              <span className="inline-flex items-center space-x-1 text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800 max-w-full">
+                <FaBuilding size={10} className="shrink-0" />
+                <span className="truncate">{companyName}</span>
               </span>
             )}
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-2 break-words">
             Welcome, {userName}!
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
             Manage company tasks, broadcast team alerts, and onboard employees to your workspace.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
           <Link
             to="/admin/add-alert"
-            className="inline-flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl text-sm font-semibold shadow hover:shadow-md transition"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow hover:shadow-md transition whitespace-nowrap"
           >
             <span>📢 New Task Alert</span>
           </Link>
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-xl text-sm font-semibold shadow-xs transition cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer whitespace-nowrap"
           >
             <FaUserPlus className="text-indigo-600 dark:text-indigo-400" />
-            <span>+ Add Employee</span>
+            <span>Add Employee</span>
           </button>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-slate-200 dark:border-slate-800 mb-8">
+      <div className="flex space-x-1 sm:space-x-2 border-b border-slate-200 dark:border-slate-800 mb-6 sm:mb-8 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab("tasks")}
-          className={`flex items-center space-x-2 py-3 px-5 text-sm font-bold border-b-2 transition cursor-pointer ${
+          className={`shrink-0 flex items-center space-x-2 py-3 px-3 sm:px-5 text-xs sm:text-sm font-bold border-b-2 transition cursor-pointer whitespace-nowrap ${
             activeTab === "tasks"
               ? "border-indigo-600 text-indigo-600 dark:text-indigo-400"
               : "border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300"
@@ -243,7 +243,7 @@ export default function AdminDashboard(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setActiveTab("employees")}
-          className={`flex items-center space-x-2 py-3 px-5 text-sm font-bold border-b-2 transition cursor-pointer ${
+          className={`shrink-0 flex items-center space-x-2 py-3 px-3 sm:px-5 text-xs sm:text-sm font-bold border-b-2 transition cursor-pointer whitespace-nowrap ${
             activeTab === "employees"
               ? "border-indigo-600 text-indigo-600 dark:text-indigo-400"
               : "border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300"
@@ -257,7 +257,7 @@ export default function AdminDashboard(): React.JSX.Element {
       {activeTab === "tasks" ? (
         <>
           {/* Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
             <StatCard title="Company Tasks" count={todos.length} color="indigo" />
             <StatCard title="Employees" count={employees.length} color="purple" />
             <StatCard
@@ -270,17 +270,19 @@ export default function AdminDashboard(): React.JSX.Element {
               count={todos.filter((t) => t.status === "In Progress").length}
               color="amber"
             />
-            <StatCard
-              title="Completed"
-              count={todos.filter((t) => t.status === "Completed").length}
-              color="emerald"
-            />
+            <div className="col-span-2 sm:col-span-1">
+              <StatCard
+                title="Completed"
+                count={todos.filter((t) => t.status === "Completed").length}
+                color="emerald"
+              />
+            </div>
           </div>
 
           {/* Todo Table */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
-              <h3 className="font-bold text-slate-800 dark:text-white text-base">
+            <div className="px-4 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex flex-wrap justify-between items-center gap-2">
+              <h3 className="font-bold text-slate-800 dark:text-white text-sm sm:text-base truncate">
                 All Tasks in {companyName}
               </h3>
               <span className="text-xs text-slate-500 font-medium">
@@ -288,7 +290,56 @@ export default function AdminDashboard(): React.JSX.Element {
               </span>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Card List */}
+            <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+              {loading ? (
+                <div className="text-center py-10 text-sm text-slate-400">
+                  Loading workspace records...
+                </div>
+              ) : todos.length === 0 ? (
+                <div className="text-center py-10 px-4 text-sm text-slate-400">
+                  No tasks yet in {companyName}. Tap &quot;New Task Alert&quot; to create one.
+                </div>
+              ) : (
+                todos.map((todo) => (
+                  <div key={todo.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="font-semibold text-sm text-slate-900 dark:text-white break-words">
+                        {todo.title}
+                      </h4>
+                      <span
+                        className={`shrink-0 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClass(
+                          todo.status
+                        )}`}
+                      >
+                        {todo.status}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 break-words">
+                      {todo.description.length > 80 && !expanded[todo.id]
+                        ? `${todo.description.slice(0, 80)}...`
+                        : todo.description}
+                      {todo.description.length > 80 && (
+                        <button
+                          type="button"
+                          onClick={() => toggleDescription(todo.id)}
+                          className="ml-1.5 text-indigo-600 dark:text-indigo-400 font-medium hover:underline cursor-pointer"
+                        >
+                          {expanded[todo.id] ? "Less" : "More"}
+                        </button>
+                      )}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                      <span>Assigned: <strong className="text-slate-700 dark:text-slate-200">{todo.user?.firstName || "N/A"}</strong></span>
+                      <span>Updated by: <strong className="text-slate-700 dark:text-slate-200">{todo.updatedBy?.firstName || "—"}</strong></span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
                 <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase text-xs font-semibold">
                   <tr>
@@ -364,26 +415,78 @@ export default function AdminDashboard(): React.JSX.Element {
       ) : (
         /* Employees Management View */
         <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center flex-wrap gap-3">
+          <div className="px-4 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center flex-wrap gap-3">
             <div>
-              <h3 className="font-bold text-slate-800 dark:text-white text-base">
+              <h3 className="font-bold text-slate-800 dark:text-white text-sm sm:text-base">
                 {companyName} — Employee Accounts
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Onboard and manage staff members who have access to this workspace
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center space-x-1.5 cursor-pointer"
-            >
-              <FaUserPlus />
-              <span>Add Employee</span>
-            </button>
+            <span className="text-xs text-slate-500 font-medium">
+              {employees.length} {employees.length === 1 ? "member" : "members"}
+            </span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+            {employees.length === 0 ? (
+              <div className="text-center py-10 px-4 text-sm text-slate-400">
+                No employees added to this workspace yet. Tap &quot;Add Employee&quot; above.
+              </div>
+            ) : (
+              employees.map((emp) => (
+                <div key={emp.id} className="p-4 flex items-start justify-between gap-3">
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-sm text-slate-900 dark:text-white">
+                        {emp.firstName} {emp.lastName}
+                      </span>
+                      {emp.id === currentAdminId && (
+                        <span className="text-[10px] bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">
+                          You (Manager)
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      {emp.email}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded-full font-semibold ${
+                          emp.role === "admin"
+                            ? "bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300"
+                            : "bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
+                        }`}
+                      >
+                        {emp.role === "admin" ? "Workspace Admin" : "Employee"}
+                      </span>
+                      {emp.gender && <span className="text-slate-500">{emp.gender}</span>}
+                      <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                        {emp.todoCount} {emp.todoCount === 1 ? "task" : "tasks"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {emp.id !== currentAdminId && (
+                    <button
+                      type="button"
+                      onClick={() => setDeletingEmp(emp)}
+                      className="shrink-0 p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition cursor-pointer"
+                      title="Remove employee from workspace"
+                      aria-label="Remove employee"
+                    >
+                      <FaTrash size={14} />
+                    </button>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
               <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 uppercase text-xs font-semibold">
                 <tr>
@@ -454,11 +557,12 @@ export default function AdminDashboard(): React.JSX.Element {
       {/* Add Employee Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-lg relative animate-slide-down border border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-100">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-5 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto relative animate-slide-down border border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-100">
             <button
               type="button"
-              className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl cursor-pointer"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 rounded-lg text-xl leading-none cursor-pointer"
               onClick={() => setShowAddModal(false)}
+              aria-label="Close modal"
             >
               &times;
             </button>
@@ -558,7 +662,7 @@ export default function AdminDashboard(): React.JSX.Element {
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}

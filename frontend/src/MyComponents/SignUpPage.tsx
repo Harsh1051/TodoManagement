@@ -69,8 +69,8 @@ export default function SignUpPage(): React.JSX.Element {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center my-auto py-4">
-      <div className="w-full max-w-lg p-7 sm:p-9 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 animate-fade-in relative overflow-hidden text-slate-800 dark:text-slate-100">
+    <div className="w-full flex-1 flex items-center justify-center my-auto py-4">
+      <div className="w-full max-w-lg p-5 sm:p-9 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 animate-fade-in relative overflow-hidden text-slate-800 dark:text-slate-100">
         {/* Top Accent Gradient Bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600" />
 
@@ -180,25 +180,28 @@ export default function SignUpPage(): React.JSX.Element {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="relative">
+            <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                 Password
               </label>
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full px-3 py-2 pr-9 bg-slate-50/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-7 text-slate-400 hover:text-slate-600 cursor-pointer p-1"
-              >
-                {showPassword ? <FaEyeSlash size={13} /> : <FaEye size={13} />}
-              </button>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="w-full px-3 py-2 pr-9 bg-slate-50/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1"
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? <FaEyeSlash size={13} /> : <FaEye size={13} />}
+                </button>
+              </div>
             </div>
 
             <div>

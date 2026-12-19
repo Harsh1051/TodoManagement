@@ -38,31 +38,31 @@ export default function HomePage(): React.JSX.Element {
   ];
 
   return (
-    <div className="py-6 sm:py-12 flex flex-col items-center">
+    <div className="py-4 sm:py-10 flex flex-col items-center w-full">
       {/* Announcement Pill */}
-      <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-8 shadow-xs animate-fade-in hover:scale-105 transition-transform duration-200 cursor-default">
-        <span className="flex h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-ping" />
+      <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] sm:text-xs font-semibold mb-6 sm:mb-8 shadow-xs animate-fade-in hover:scale-105 transition-transform duration-200 cursor-default max-w-full text-center">
+        <span className="flex h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-ping shrink-0" />
         <span>MyTodoList 2.0 is live with TypeORM & TypeScript</span>
       </div>
 
       {/* Hero Header */}
-      <div className="text-center max-w-4xl mx-auto px-4">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
+      <div className="text-center max-w-4xl mx-auto px-1 sm:px-4">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5 sm:mb-6">
           Manage team tasks with{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">
             clarity, speed, and confidence.
           </span>
         </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
           The modern task management suite built for focused individuals and high-performing teams. Assign tasks, track progress in real-time, and automate team notifications.
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16">
           {token ? (
             <Link
               to="/dashboard"
-              className="group flex items-center space-x-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              className="group flex items-center justify-center space-x-2 px-8 py-3.5 bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 w-full sm:w-auto"
             >
               <span>Go to My Dashboard</span>
               <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -88,9 +88,9 @@ export default function HomePage(): React.JSX.Element {
       </div>
 
       {/* Interactive Mock Dashboard Preview */}
-      <div className="w-full max-w-6xl px-4 mb-20 animate-fade-in">
-        <div className="relative rounded-3xl p-2 sm:p-3 bg-gradient-to-b from-indigo-500/20 via-purple-500/10 to-transparent border border-indigo-200/50 dark:border-indigo-800/50 shadow-2xl">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-inner">
+      <div className="w-full max-w-6xl px-0 sm:px-4 mb-14 sm:mb-20 animate-fade-in">
+        <div className="relative rounded-3xl p-1.5 sm:p-3 bg-gradient-to-b from-indigo-500/20 via-purple-500/10 to-transparent border border-indigo-200/50 dark:border-indigo-800/50 shadow-2xl">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-8 border border-slate-100 dark:border-slate-800 shadow-inner">
             {/* Mock Header Bar */}
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800 flex-wrap gap-4">
               <div className="flex items-center space-x-3">
@@ -160,21 +160,21 @@ export default function HomePage(): React.JSX.Element {
       </div>
 
       {/* Feature Bento Grid */}
-      <div className="max-w-6xl mx-auto px-4 w-full">
-        <div className="text-center mb-12">
+      <div className="max-w-6xl mx-auto px-0 sm:px-4 w-full">
+        <div className="text-center mb-8 sm:mb-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
             Features & Capabilities
           </h2>
-          <h3 className="text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
             Everything your team needs to stay in sync
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {features.map((item, idx) => (
             <div
               key={idx}
-              className={`p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group`}
+              className={`p-5 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group`}
             >
               <div
                 className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
@@ -196,8 +196,8 @@ export default function HomePage(): React.JSX.Element {
       </div>
 
       {/* Bottom CTA Banner */}
-      <div className="max-w-5xl mx-auto px-4 w-full mt-20">
-        <div className="relative rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white shadow-xl overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="max-w-5xl mx-auto px-0 sm:px-4 w-full mt-14 sm:mt-20">
+        <div className="relative rounded-3xl p-6 sm:p-12 bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white shadow-xl overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
           <div className="relative z-10 max-w-lg text-center md:text-left">
             <h3 className="text-2xl sm:text-3xl font-extrabold mb-3">
               Ready to organize your tasks?
@@ -206,10 +206,10 @@ export default function HomePage(): React.JSX.Element {
               Create your account in seconds. Assign tasks, track progress, and experience modern productivity today.
             </p>
           </div>
-          <div className="relative z-10 flex-shrink-0">
+          <div className="relative z-10 flex-shrink-0 w-full md:w-auto">
             <Link
               to="/signup"
-              className="inline-flex items-center space-x-2 px-8 py-3.5 bg-white text-indigo-700 hover:bg-slate-100 font-extrabold text-sm rounded-2xl shadow-lg transition-all hover:scale-105 duration-200"
+              className="inline-flex items-center justify-center space-x-2 w-full md:w-auto px-8 py-3.5 bg-white text-indigo-700 hover:bg-slate-100 font-extrabold text-sm rounded-2xl shadow-lg transition-all hover:scale-105 duration-200"
             >
               <span>Create Free Account</span>
               <FaArrowRight />

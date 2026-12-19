@@ -14,7 +14,7 @@ export default function Footer(): React.JSX.Element {
     <footer className="mt-auto w-full bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-12 pb-8">
         {/* Main Multi-Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Column 1: Brand & Status */}
           <div className="md:col-span-1 space-y-4">
             <div className="flex items-center space-x-2.5">
@@ -147,7 +147,7 @@ export default function Footer(): React.JSX.Element {
         </div>
 
         {/* Bottom Sub-Footer Bar */}
-        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 dark:text-slate-500 gap-3">
+        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-slate-400 dark:text-slate-500 gap-3">
           <p>
             &copy; {new Date().getFullYear()} MyTodoList Workspace Inc. All
             rights reserved.

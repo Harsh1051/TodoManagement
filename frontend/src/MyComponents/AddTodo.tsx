@@ -43,7 +43,7 @@ export default function AddTodo({
     <>
       {showModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm z-[1000] p-4">
-          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl w-full max-w-lg relative shadow-2xl border border-slate-100 dark:border-slate-800 animate-slide-down text-slate-800 dark:text-slate-100">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto relative shadow-2xl border border-slate-100 dark:border-slate-800 animate-slide-down text-slate-800 dark:text-slate-100">
             <button
               type="button"
               className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
@@ -104,7 +104,7 @@ export default function AddTodo({
                 />
               </div>
 
-              <div className="flex justify-end space-x-3 pt-3">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
